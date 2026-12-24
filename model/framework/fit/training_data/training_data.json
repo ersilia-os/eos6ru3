@@ -1,0 +1,36 @@
+{
+  "eos_id": "eos6ru3",
+  "slug": "whales-qmug",
+  "task": "Sampling",
+  "subtask": "Similarity search",
+  "status": "pointers_only",
+  "caveat": "Every result is a molecule from QMugs, a filtered set of 665,911 bioactive molecules from ChEMBL 27 (2020). The model finds molecules of similar 3D shape and charge in this fixed set. It does not predict activity and does not create new molecules.",
+  "licence_note": "The structures come from ChEMBL 27. The authors of QMugs computed the conformers and released the whole set under CC BY-SA 3.0, the licence of ChEMBL. They ask users to cite both QMugs and ChEMBL. The QMugs article is under CC BY 4.0, but this does not cover the data.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "qmugs",
+      "status": "pointer",
+      "dataset_role": "search-library",
+      "dataset": "QMugs (Isert et al., ETH Zurich 2021; molecules from ChEMBL 27), file structures.tar.gz of 30 July 2021",
+      "n_compounds": 665911,
+      "reason_code": "in_checkpoints",
+      "reason": "The model already ships what it searches: the SMILES (reference_smiles.txt, 40 MB) and three indexes of WHALES descriptors (88 MB each). The 3D conformers they were computed from are not in the model: structures.tar.gz, 7.2 GB, is linked from the ETH deposit.",
+      "dataset_url": "https://doi.org/10.3929/ethz-b-000482129",
+      "data_license": "CC-BY-SA-3.0",
+      "data_license_source": "https://chembl.gitbook.io/chembl-interface-documentation/about",
+      "data_license_basis": "database-terms",
+      "evidence": "Ersilia's build scripts 00 to 03 in github.com/ersilia-os/eos6ru3/tree/724dcbbc/model/framework/fit; model/checkpoints: 665,911 SMILES, and 665,911 vectors of 33 values in each index; the 665,911 ChEMBL identifiers of the build (chembl_ids.txt, same commit) are the same set as in tarball_assignment.csv of the deposit; README, licence and file list of the deposit; Isert et al., Sci Data 2022, doi 10.1038/s41597-022-01390-7, Table 1",
+      "confidence": "high",
+      "note": "The whole set is used, with no split and no held-out part. QMugs has 1,992,984 conformers, up to three per molecule. Ersilia computed WHALES descriptors for three conformers per molecule and repeated one when there were fewer. The only fitted part is three RobustScalers (R0, R1, R2.joblib), one per conformer position, fitted on these same descriptors. The 665,911 entries are ChEMBL identifiers; they give 657,141 different SMILES. The build scripts do not name the version of the file; the one of 30 July 2021 is the one online and most likely the one used."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and provenance.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-24"
+  }
+}
